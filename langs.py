@@ -393,7 +393,7 @@ def choice_name(lang):
 
 
 def configured(scripts):
-	"""The languages Lingua would actually use, in the order it would use them."""
+	"""The languages LinguaSwitch would actually use, in the order it would use them."""
 	found = []
 
 	def add(lang):
