@@ -1,9 +1,9 @@
 """What each script is read with: a synthesizer, a voice and a language.
 
-One small file remembers, for every script LinguaSwitch knows, which synthesizer reads
+One small file remembers, for every script Lingua knows, which synthesizer reads
 it, which of that synthesizer's voices, and which language of the script it is.
 Nothing here is worked out from what happens to be installed; the defaults only
-keep the way LinguaSwitch read before settings existed, so a person who never opens
+keep the way Lingua read before settings existed, so a person who never opens
 the settings hears no change.
 """
 
@@ -31,7 +31,7 @@ def _path():
 def default_voice(driver, language):
 	"""The voice a script gets before anyone chooses one.
 
-	eSpeak NG is given the voice of the script's language, which is how LinguaSwitch
+	eSpeak NG is given the voice of the script's language, which is how Lingua
 	has always read every language but English. Any other synthesizer is left
 	with the voice its own settings already have, so English sounds the way the
 	person set it.
@@ -44,10 +44,10 @@ def default_voice(driver, language):
 
 
 def default_scripts(previous=None):
-	"""The scripts as LinguaSwitch reads them for someone who never opens the settings.
+	"""The scripts as Lingua reads them for someone who never opens the settings.
 
 	Latin, and so English, is read with the synthesizer the person was already
-	using before LinguaSwitch, in the voice they had set there. Every other script is
+	using before Lingua, in the voice they had set there. Every other script is
 	read with eSpeak NG, in the first language of that script.
 	"""
 	latin = previous or engines.ESPEAK
@@ -74,7 +74,7 @@ def _read(path):
 		with open(path, encoding="utf-8") as handle:
 			saved = json.load(handle)
 	except Exception:
-		log.warning("LinguaSwitch: could not read %s, using the defaults" % path, exc_info=True)
+		log.warning("Lingua: could not read %s, using the defaults" % path, exc_info=True)
 		return None
 	if not isinstance(saved, dict):
 		return None
@@ -165,5 +165,5 @@ def save(scripts):
 			)
 		return True
 	except Exception:
-		log.warning("LinguaSwitch: could not save %s" % path, exc_info=True)
+		log.warning("Lingua: could not save %s" % path, exc_info=True)
 		return False
