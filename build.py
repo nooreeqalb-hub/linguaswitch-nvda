@@ -1,4 +1,4 @@
-"""Build linguaswitch-<version>.nvda-addon from the source files in this folder.
+"""Build lingua-<version>.nvda-addon from the source files in this folder.
 
 Every source file sits at the root of this repository, so the whole add-on can be
 read in one place. This script puts them into the layout NVDA needs and zips it.
