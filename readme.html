@@ -2,35 +2,36 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>LinguaSwitch</title>
+<title>Lingua</title>
 </head>
 <body>
-<h1>LinguaSwitch</h1>
+<h1>Lingua</h1>
 
-<p>LinguaSwitch is one synthesizer for NVDA that reads each language with the voice that suits it. It chooses the language of each run of text by its script, and reads that script with the synthesizer, the voice and the language you have chosen for it. LinguaSwitch starts those voices itself, so nothing else has to be installed.</p>
-<p>LinguaSwitch never looks for a particular synthesizer and never prefers one. Until you change the settings, English keeps the synthesizer and voice NVDA was already using, and every other language is read with eSpeak NG in that language's own voice.</p>
+<p>Lingua is one synthesizer for NVDA that reads each language with the voice that suits it. It chooses the language of each run of text by its script, and reads that script with the synthesizer, the voice and the language you have chosen for it. Lingua starts those voices itself, so nothing else has to be installed.</p>
+<p>Lingua never looks for a particular synthesizer and never prefers one. Until you change the settings, English keeps the synthesizer and voice NVDA was already using, and every other language is read with eSpeak NG in that language's own voice.</p>
 
-<h2>Choosing LinguaSwitch</h2>
+<h2>Choosing Lingua</h2>
 <ol>
 <li>Press NVDA control S to open the list of synthesizers.</li>
-<li>Choose LinguaSwitch and press Enter.</li>
-<li>LinguaSwitch says one short line: which synthesizers the scripts got, and where the test is.</li>
+<li>Choose Lingua and press Enter.</li>
+<li>Lingua says one short line: which synthesizers the scripts got, and where the test is.</li>
 </ol>
-<p>If LinguaSwitch cannot start eSpeak NG at all, it refuses to load and NVDA goes back to the synthesizer you were using, so you are never left without speech.</p>
+<p>If Lingua cannot start eSpeak NG at all, it refuses to load and NVDA goes back to the synthesizer you were using, so you are never left without speech.</p>
 
 <h2>Choosing the synthesizer, voice and language for a script</h2>
-<p>Open the NVDA menu, Tools, LinguaSwitch, LinguaSwitch settings. The same page is in NVDA's settings dialog, under the category LinguaSwitch.</p>
+<p>Open the NVDA menu, Tools, Lingua, Lingua settings. A dialog opens with four lists, an OK button and a Cancel button. It is Lingua's own dialog, not a page inside NVDA's settings dialog, so it opens the same way on every machine and cannot disturb NVDA's own settings.</p>
+<p>Focus starts on the Script list. Press OK and Lingua says that the settings were saved; press Cancel and nothing is changed.</p>
 <p>The page has four lists: the script, the synthesizer, the voice and the language. Only what NVDA has installed is listed. The voice list starts with <q>The synthesizer's own voice</q>, which means the voice that synthesizer is already set to. Change the script and the other lists follow it. Press OK and the choice is used at once and remembered; the other scripts are left as they were.</p>
-<p>English can be read with the voice you already use elsewhere, because the Latin script starts on the synthesizer NVDA was using before LinguaSwitch, in the voice you had set there. Any language can be pointed at a different synthesizer from the rest, one script at a time.</p>
+<p>English can be read with the voice you already use elsewhere, because the Latin script starts on the synthesizer NVDA was using before Lingua, in the voice you had set there. Any language can be pointed at a different synthesizer from the rest, one script at a time.</p>
 
 <h2>Saying which language a shared script is</h2>
-<p>LinguaSwitch chooses the language of each run of text by its script. Where one script is used by several languages, the choice is yours. Open the NVDA menu, Tools, LinguaSwitch, Language for a script, and choose the script. Each press moves to the next language for that script and says where it landed, how many choices there are, and what comes next. The choice is saved.</p>
+<p>Lingua chooses the language of each run of text by its script. Where one script is used by several languages, the choice is yours. Open the NVDA menu, Tools, Lingua, Language for a script, and choose the script. Each press moves to the next language for that script and says where it landed, how many choices there are, and what comes next. The choice is saved.</p>
 <p>The scripts with more than one language are Arabic, Armenian, Bengali, Cyrillic, Devanagari, Ethiopic, Greek, Han, Latin and Myanmar. Every other script has one language.</p>
 <p>Arabic script starts on Automatic, which reads Urdu when the text carries Urdu's own letters and Arabic when it does not. Persian is a choice of its own, because Persian text usually carries letters Urdu also uses. Sanskrit has no voice of its own in eSpeak NG and is read with the Hindi voice.</p>
 
 <h2>Testing every language</h2>
-<p>Open the NVDA menu, Tools, LinguaSwitch, Test every language. The shortcut is NVDA control alt L.</p>
-<p>LinguaSwitch says one line for every language it is set to read, and names the synthesizer and voice before the sentence:</p>
+<p>Open the NVDA menu, Tools, Lingua, Test every language. The shortcut is NVDA control alt L.</p>
+<p>Lingua says one line for every language it is set to read, and names the synthesizer and voice before the sentence:</p>
 <ul>
 <li>English, eSpeak NG. Hello. This is the English voice.</li>
 <li>Hindi, eSpeak NG. A sentence in Hindi.</li>
@@ -38,22 +39,22 @@
 <li>Arabic, eSpeak NG. A sentence in Arabic.</li>
 </ul>
 <p>Every line names its voice first, so a language that stays silent still tells you which one it was. A language this eSpeak NG has no voice for is named as having none, rather than read in the wrong voice.</p>
-<p>The same menu has <q>Test every language eSpeak has</q>, which goes through all 128 languages, and <q>What LinguaSwitch is using</q>, which says which synthesizers are working, which scripts each one reads, and which language each shared script is set to.</p>
+<p>The same menu has <q>Test every language eSpeak has</q>, which goes through all 128 languages, and <q>What Lingua is using</q>, which says which synthesizers are working, which scripts each one reads, and which language each shared script is set to.</p>
 
 <h2>When a voice cannot start</h2>
-<p>LinguaSwitch never changes a voice silently. If a synthesizer you chose cannot start, LinguaSwitch says so, names the scripts affected, and reads those scripts with eSpeak NG instead. If an engine has no voice at all for a language, LinguaSwitch says so once and reads it with the English voice. If a voice stops answering in the middle of a sentence, LinguaSwitch moves on to the next part rather than leaving NVDA waiting.</p>
+<p>Lingua never changes a voice silently. If a synthesizer you chose cannot start, Lingua says so, names the scripts affected, and reads those scripts with eSpeak NG instead. If an engine has no voice at all for a language, Lingua says so once and reads it with the English voice. If a voice stops answering in the middle of a sentence, Lingua moves on to the next part rather than leaving NVDA waiting.</p>
 
 <h2>Going back</h2>
 <p>Press NVDA control S and choose your old synthesizer. Nothing else on your computer is changed, and nothing is installed outside NVDA.</p>
 
 <h2>What this build does not do yet</h2>
 <ul>
-<li>Rate, pitch and volume are the engines' own settings, so they are not shown in LinguaSwitch's settings.</li>
-<li>The settings page changes one script at a time, not every language at once.</li>
+<li>Rate, pitch and volume are the engines' own settings, so they are not shown in Lingua's settings.</li>
+<li>The settings dialog changes one script at a time, not every language at once.</li>
 <li>Text in a script eSpeak NG has no voice for is read with the English voice.</li>
 </ul>
 
 <h2>Licence</h2>
-<p>LinguaSwitch is free software under the GNU General Public License, version 2 or later, the same licence as NVDA. Its code is its own; no code was copied from another add-on.</p>
+<p>Lingua is free software under the GNU General Public License, version 2 or later, the same licence as NVDA. Its code is its own; no code was copied from another add-on.</p>
 </body>
 </html>
