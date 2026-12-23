@@ -184,7 +184,7 @@ SCRIPTS = {
 
 AUTO = "auto"
 # What Automatic can produce, per script. The other choices of that script are
-# there to be picked by hand, so they are not part of what LinguaSwitch is set to read.
+# there to be picked by hand, so they are not part of what Lingua is set to read.
 AUTO_LANGUAGES = {"arabic": ("ar", "ur", "fa")}
 
 # Letters Urdu has and Arabic does not. Text carrying one of these is Urdu.
@@ -393,7 +393,7 @@ def choice_name(lang):
 
 
 def configured(scripts):
-	"""The languages LinguaSwitch would actually use, in the order it would use them."""
+	"""The languages Lingua would actually use, in the order it would use them."""
 	found = []
 
 	def add(lang):
