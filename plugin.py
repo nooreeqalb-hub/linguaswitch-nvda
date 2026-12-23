@@ -1,13 +1,13 @@
-# Lingua: menu commands, the one-press voice test, and the settings.
-# Copyright (C) 2026 The Lingua project. GPL-2.0-or-later, the same licence as NVDA.
-"""Lingua's commands and its settings dialog.
+# LinguaSwitch: menu commands, the one-press voice test, and the settings.
+# Copyright (C) 2026 The LinguaSwitch project. GPL-2.0-or-later, the same licence as NVDA.
+"""LinguaSwitch's commands and its settings dialog.
 
 The settings say, for each script, which synthesizer reads it, which of that
 synthesizer's voices, and which language of the script it is. Everything listed
 there is something NVDA actually has; nothing is chosen by looking for a
 particular synthesizer.
 
-The settings are a dialog of Lingua's own, made of standard controls and
+The settings are a dialog of LinguaSwitch's own, made of standard controls and
 opened from the Tools menu. It does not go through NVDA's settings framework,
 so it opens the same way whatever else is installed, and a fault in it can never
 take NVDA's own settings dialog down with it.
@@ -27,24 +27,24 @@ from synthDrivers.lingua import engines, langs, routes
 log = logHandler.log
 
 NOT_ACTIVE = (
-	"Lingua is not the voice NVDA is using yet. "
+	"LinguaSwitch is not the voice NVDA is using yet. "
 	"The list of synthesizers is opening now. "
-	"Choose Lingua and press Enter, then run the test again. "
+	"Choose LinguaSwitch and press Enter, then run the test again. "
 	"To go back to your old voice, open the same list and choose it."
 )
 
 HELP = (
-	"Lingua reads each language with its own voice. "
-	"Choose Lingua in the list of synthesizers, NVDA control S. "
-	"Then open the NVDA menu, Tools, Lingua, Test every language, "
+	"LinguaSwitch reads each language with its own voice. "
+	"Choose LinguaSwitch in the list of synthesizers, NVDA control S. "
+	"Then open the NVDA menu, Tools, LinguaSwitch, Test every language, "
 	"or press NVDA control alt L. "
 	"Every script, English included, is read with the synthesizer, voice and language "
-	"you choose in the NVDA menu, Tools, Lingua, Lingua settings. "
+	"you choose in the NVDA menu, Tools, LinguaSwitch, LinguaSwitch settings. "
 	"Until you change them, English keeps the voice you already had, and every other "
 	"language is read with eSpeak NG. "
 	"Where one script is used by several languages, the language can also be changed "
 	"from the same menu with Language for a script: press it until you hear the one you want. "
-	"If a voice cannot start, Lingua says so out loud and reads that script with eSpeak NG. "
+	"If a voice cannot start, LinguaSwitch says so out loud and reads that script with eSpeak NG. "
 	"To go back to your old voice, press NVDA control S and choose it."
 )
 
@@ -80,7 +80,7 @@ def _clear_the_queue():
 			func()
 			return
 		except Exception:
-			log.error("Lingua: %s failed" % name, exc_info=True)
+			log.error("LinguaSwitch: %s failed" % name, exc_info=True)
 
 
 def _script_order():
@@ -96,7 +96,7 @@ class SettingsDialog(wx.Dialog):
 	"""One script at a time: which synthesizer, which voice, which language."""
 
 	def __init__(self, parent=None):
-		super().__init__(parent, title="Lingua settings")
+		super().__init__(parent, title="LinguaSwitch settings")
 		self._scripts = {}
 		self._order = []
 		self._drivers = []
@@ -140,7 +140,7 @@ class SettingsDialog(wx.Dialog):
 			self.Fit()
 			self.CentreOnScreen()
 		except Exception:
-			log.warning("Lingua: could not size the settings dialog", exc_info=True)
+			log.warning("LinguaSwitch: could not size the settings dialog", exc_info=True)
 		self.scriptChoice.Bind(wx.EVT_CHOICE, self._on_script)
 		self.driverChoice.Bind(wx.EVT_CHOICE, self._on_driver)
 		self.voiceChoice.Bind(wx.EVT_CHOICE, self._on_voice)
@@ -166,7 +166,7 @@ class SettingsDialog(wx.Dialog):
 		try:
 			previous = engines.previous_synth()
 		except Exception:
-			log.error("Lingua: could not read the current synthesizer", exc_info=True)
+			log.error("LinguaSwitch: could not read the current synthesizer", exc_info=True)
 		synth = _active_lingua()
 		try:
 			if synth is not None:
@@ -174,13 +174,13 @@ class SettingsDialog(wx.Dialog):
 			else:
 				self._scripts = routes.load(previous)
 		except Exception:
-			log.error("Lingua: could not read the saved settings", exc_info=True)
+			log.error("LinguaSwitch: could not read the saved settings", exc_info=True)
 			self._scripts = routes.default_scripts(previous)
 		self._order = _script_order()
 		try:
 			self._drivers = engines.installed_drivers()
 		except Exception:
-			log.error("Lingua: could not list the synthesizers", exc_info=True)
+			log.error("LinguaSwitch: could not list the synthesizers", exc_info=True)
 			self._drivers = []
 		if not self._drivers:
 			self._drivers = [(engines.ESPEAK, engines.ESPEAK_LABEL)]
@@ -223,7 +223,7 @@ class SettingsDialog(wx.Dialog):
 				try:
 					voices = engines.driver_voices(driver)
 				except Exception:
-					log.error("Lingua: could not read the voices of %s" % driver, exc_info=True)
+					log.error("LinguaSwitch: could not read the voices of %s" % driver, exc_info=True)
 					voices = {}
 				self._voiceCache[driver] = voices
 		ids = [None] + list(voices)
@@ -296,14 +296,14 @@ class SettingsDialog(wx.Dialog):
 			else:
 				saved = routes.save(self._scripts)
 		except Exception:
-			log.error("Lingua: could not save the settings", exc_info=True)
+			log.error("LinguaSwitch: could not save the settings", exc_info=True)
 			saved = False
 		if saved:
-			log.info("Lingua: the settings were saved")
-			ui.message("Lingua settings saved.")
+			log.info("LinguaSwitch: the settings were saved")
+			ui.message("LinguaSwitch settings saved.")
 		else:
-			log.warning("Lingua: the settings were changed but not written to disk")
-			ui.message("Lingua could not save its settings. The NVDA log has the reason.")
+			log.warning("LinguaSwitch: the settings were changed but not written to disk")
+			ui.message("LinguaSwitch could not save its settings. The NVDA log has the reason.")
 
 
 def open_settings():
@@ -317,21 +317,21 @@ def open_settings():
 	try:
 		dialog = SettingsDialog(parent)
 	except Exception:
-		log.error("Lingua: could not build the settings dialog", exc_info=True)
-		ui.message("Lingua could not open its settings. The NVDA log has the reason.")
+		log.error("LinguaSwitch: could not build the settings dialog", exc_info=True)
+		ui.message("LinguaSwitch could not open its settings. The NVDA log has the reason.")
 		return
 	try:
 		result = dialog.ShowModal()
 	except Exception:
-		log.error("Lingua: the settings dialog failed while it was open", exc_info=True)
-		ui.message("Lingua could not open its settings. The NVDA log has the reason.")
+		log.error("LinguaSwitch: the settings dialog failed while it was open", exc_info=True)
+		ui.message("LinguaSwitch could not open its settings. The NVDA log has the reason.")
 		result = None
 	if result == wx.ID_OK:
 		try:
 			dialog.apply()
 		except Exception:
-			log.error("Lingua: could not save the settings", exc_info=True)
-			ui.message("Lingua could not save its settings. The NVDA log has the reason.")
+			log.error("LinguaSwitch: could not save the settings", exc_info=True)
+			ui.message("LinguaSwitch could not save its settings. The NVDA log has the reason.")
 	try:
 		dialog.Destroy()
 	except Exception:
@@ -339,7 +339,7 @@ def open_settings():
 
 
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
-	scriptCategory = _("Lingua")
+	scriptCategory = _("LinguaSwitch")
 
 	def __init__(self):
 		super().__init__()
@@ -352,12 +352,12 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		try:
 			tools_menu = gui.mainFrame.sysTrayIcon.toolsMenu
 		except Exception:
-			log.error("Lingua: no Tools menu to add to", exc_info=True)
+			log.error("LinguaSwitch: no Tools menu to add to", exc_info=True)
 			return
 		menu = wx.Menu()
 		menu.Append(ID_TEST, _("Test every language"))
 		menu.Append(ID_TEST_ALL, _("Test every language eSpeak has"))
-		menu.Append(ID_STATUS, _("What Lingua is using"))
+		menu.Append(ID_STATUS, _("What LinguaSwitch is using"))
 		menu.AppendSeparator()
 		script_menu = wx.Menu()
 		for index, script in enumerate(langs.multi_choice_scripts()):
@@ -366,13 +366,13 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self._script_items[item_id] = (script, item)
 		menu.AppendSubMenu(script_menu, _("Language for a script"))
 		menu.AppendSeparator()
-		menu.Append(ID_SETTINGS, _("Lingua settings..."))
-		menu.Append(ID_HELP, _("How to use Lingua"))
+		menu.Append(ID_SETTINGS, _("LinguaSwitch settings..."))
+		menu.Append(ID_HELP, _("How to use LinguaSwitch"))
 		# One handler per menu, so an item is found by its id whatever happens
 		# to the objects behind it.
 		menu.Bind(wx.EVT_MENU, self._on_menu)
 		script_menu.Bind(wx.EVT_MENU, self._on_menu)
-		tools_menu.AppendSubMenu(menu, _("Lingua"))
+		tools_menu.AppendSubMenu(menu, _("LinguaSwitch"))
 		self._menu = menu
 		self._script_menu = script_menu
 
@@ -385,21 +385,21 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		super().terminate()
 
 	@scriptHandler.script(
-		description=_("Tests every language Lingua is set to read, one sentence each"),
+		description=_("Tests every language LinguaSwitch is set to read, one sentence each"),
 		gesture="kb:NVDA+control+alt+l",
 	)
 	def script_testVoices(self, gesture):
 		self._test()
 
 	@scriptHandler.script(
-		description=_("Says which voice Lingua is using for each language"),
+		description=_("Says which voice LinguaSwitch is using for each language"),
 		gesture="kb:NVDA+control+alt+s",
 	)
 	def script_status(self, gesture):
 		self._status()
 
 	def _on_menu(self, evt=None):
-		"""Every item in the Lingua menu, by its id."""
+		"""Every item in the LinguaSwitch menu, by its id."""
 		menu_id = evt.GetId() if evt is not None else None
 		try:
 			if menu_id == ID_TEST:
@@ -418,8 +418,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			elif evt is not None:
 				evt.Skip()
 		except Exception:
-			log.error("Lingua: a menu command failed", exc_info=True)
-			ui.message(_("Lingua could not do that."))
+			log.error("LinguaSwitch: a menu command failed", exc_info=True)
+			ui.message(_("LinguaSwitch could not do that."))
 
 	def _on_test(self, evt=None):
 		self._test()
@@ -435,15 +435,15 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 	def _on_settings(self, evt=None):
 		"""Open the settings dialog once the menu has closed."""
-		log.info("Lingua: the settings were asked for")
+		log.info("LinguaSwitch: the settings were asked for")
 		try:
 			wx.CallAfter(open_settings)
 		except Exception:
-			log.error("Lingua: could not call the settings dialog", exc_info=True)
+			log.error("LinguaSwitch: could not call the settings dialog", exc_info=True)
 			open_settings()
 
 	def _test(self, every=False):
-		log.info("Lingua: the test command was called")
+		log.info("LinguaSwitch: the test command was called")
 		try:
 			synth = _active_lingua()
 			if synth is None:
@@ -453,8 +453,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			_clear_the_queue()
 			ui.message(synth.all_test_text() if every else synth.test_text())
 		except Exception:
-			log.error("Lingua: the test command failed", exc_info=True)
-			ui.message(_("Lingua could not run the test."))
+			log.error("LinguaSwitch: the test command failed", exc_info=True)
+			ui.message(_("LinguaSwitch could not run the test."))
 
 	def _status(self):
 		synth = _active_lingua()
@@ -492,7 +492,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		try:
 			item.SetLabel(_("%s script: %s") % (langs.script_name(script), langs.choice_name(chosen)))
 		except Exception:
-			log.warning("Lingua: could not relabel the menu item", exc_info=True)
+			log.warning("LinguaSwitch: could not relabel the menu item", exc_info=True)
 		following = choices[(index + 2) % len(choices)]
 		ui.message(
 			"%s script: %s, %d of %d. Press again for %s."
