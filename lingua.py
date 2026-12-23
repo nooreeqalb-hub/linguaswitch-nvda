@@ -1,6 +1,6 @@
-# Lingua: one NVDA synthesizer that reads each language with its own engine.
-# Copyright (C) 2026 The Lingua project. GPL-2.0-or-later, the same licence as NVDA.
-"""Lingua's synthesizer driver.
+# LinguaSwitch: one NVDA synthesizer that reads each language with its own engine.
+# Copyright (C) 2026 The LinguaSwitch project. GPL-2.0-or-later, the same licence as NVDA.
+"""LinguaSwitch's synthesizer driver.
 
 NVDA talks to this driver. The driver splits every utterance into runs of one
 language, hands each run to the synthesizer chosen for that script, and reports
@@ -8,7 +8,7 @@ back to NVDA when the last run has finished. It starts its engines itself; it
 does not depend on another add-on to do it.
 
 Which synthesizer, voice and language each script is read with is the person's
-own choice, made in Lingua's settings. Lingua never looks for a particular
+own choice, made in LinguaSwitch's settings. LinguaSwitch never looks for a particular
 synthesizer, never prefers one, and never mentions one by name.
 """
 
@@ -56,11 +56,11 @@ SUPPORTED_COMMANDS = frozenset(
 
 class SynthDriver(BaseSynthDriver):
 	name = "lingua"
-	description = "Lingua (a voice for each language)"
+	description = "LinguaSwitch (a voice for each language)"
 	supportedCommands = SUPPORTED_COMMANDS
 	supportedNotifications = frozenset({synthIndexReached, synthDoneSpeaking})
 	# Rate, pitch and voice are the engines' business. Which synthesizer and
-	# voice read each script is chosen in Lingua's settings, not here.
+	# voice read each script is chosen in LinguaSwitch's settings, not here.
 	supportedSettings = frozenset()
 
 	@classmethod
@@ -98,7 +98,7 @@ class SynthDriver(BaseSynthDriver):
 			engine = self._host.get(driver)
 			label = engine.label if engine is not None else engines.driver_label(driver)
 			by_driver.setdefault(label, []).append(script)
-		parts.append("Lingua is ready.")
+		parts.append("LinguaSwitch is ready.")
 		for label, scripts in by_driver.items():
 			names = [langs.script_name(script) for script in scripts]
 			if len(names) == 1:
@@ -109,8 +109,8 @@ class SynthDriver(BaseSynthDriver):
 			else:
 				parts.append("%s and %d more scripts are read with %s." % (names[0], len(names) - 1, label))
 		parts.append(
-			"To test every language, open the NVDA menu, Tools, Lingua, Test every language. "
-			"To choose the voice for a script, open the same menu, Lingua settings.",
+			"To test every language, open the NVDA menu, Tools, LinguaSwitch, Test every language. "
+			"To choose the voice for a script, open the same menu, LinguaSwitch settings.",
 		)
 		return " ".join(parts)
 
@@ -134,10 +134,10 @@ class SynthDriver(BaseSynthDriver):
 				self._fall_back_from(key)
 		floor = self._host.get(engines.ESPEAK)
 		if floor is None or not floor.running:
-			# Lingua has nothing to speak with. Refuse to load, so NVDA keeps
+			# LinguaSwitch has nothing to speak with. Refuse to load, so NVDA keeps
 			# (or returns to) a synthesizer that works.
 			self._host.stop_all()
-			raise RuntimeError("Lingua could not start eSpeak NG, so it cannot speak at all.")
+			raise RuntimeError("LinguaSwitch could not start eSpeak NG, so it cannot speak at all.")
 
 	def _fall_back_from(self, key):
 		"""Give the scripts that wanted a broken synthesizer eSpeak NG, and say so."""
@@ -158,7 +158,7 @@ class SynthDriver(BaseSynthDriver):
 			}
 		names = ", ".join(langs.script_name(script) for script in affected)
 		self._notices.append(
-			"Lingua: %s could not start. %s is read with %s." % (label, names, engines.ESPEAK_LABEL),
+			"LinguaSwitch: %s could not start. %s is read with %s." % (label, names, engines.ESPEAK_LABEL),
 		)
 
 	def _speak_soon(self, text):
@@ -166,13 +166,13 @@ class SynthDriver(BaseSynthDriver):
 		try:
 			wx.CallAfter(ui.message, text)
 		except Exception:
-			log.error("Lingua: could not speak the startup notice", exc_info=True)
+			log.error("LinguaSwitch: could not speak the startup notice", exc_info=True)
 
 	# Speaking
 
 	def speak(self, speechSequence):
 		runs = langs.split(speechSequence, self._script_languages())
-		log.info("Lingua: speaking %d run(s): %s" % (len(runs), [lang for lang, _items in runs]))
+		log.info("LinguaSwitch: speaking %d run(s): %s" % (len(runs), [lang for lang, _items in runs]))
 		if not runs:
 			# Nothing to say, but NVDA is still waiting to hear that we finished.
 			synthDoneSpeaking.notify(synth=self)
@@ -200,7 +200,7 @@ class SynthDriver(BaseSynthDriver):
 			engine = self._engine_for(lang)
 			if engine is None:
 				# Nothing can read this run. Skip it rather than leave NVDA silent.
-				log.warning("Lingua: no engine for %r" % lang)
+				log.warning("LinguaSwitch: no engine for %r" % lang)
 				with self._lock:
 					self._run_index += 1
 				continue
@@ -210,13 +210,13 @@ class SynthDriver(BaseSynthDriver):
 			for extra in (voice_notice, notice):
 				if extra:
 					items.insert(0, extra + " ")
-			log.info("Lingua: run %d of %d on %s (%s)" % (self._run_index + 1, len(self._runs), engine.label, lang))
+			log.info("LinguaSwitch: run %d of %d on %s (%s)" % (self._run_index + 1, len(self._runs), engine.label, lang))
 			self._arm_timer(items)
 			self._awaiting = True
 			try:
 				engine.speak(items)
 			except Exception:
-				log.error("Lingua: %s failed to speak" % engine.label, exc_info=True)
+				log.error("LinguaSwitch: %s failed to speak" % engine.label, exc_info=True)
 				self._awaiting = False
 				self._cancel_timer()
 				with self._lock:
@@ -243,9 +243,9 @@ class SynthDriver(BaseSynthDriver):
 		if lang in self._announced_voice:
 			return None
 		self._announced_voice.add(lang)
-		log.warning("Lingua: %s has no voice for %r" % (engine.label, lang))
+		log.warning("LinguaSwitch: %s has no voice for %r" % (engine.label, lang))
 		engine.set_voice("en")
-		return "Lingua: there is no %s voice here. Reading it with the English voice." % (
+		return "LinguaSwitch: there is no %s voice here. Reading it with the English voice." % (
 			langs.english_name(lang),
 		)
 
@@ -262,7 +262,7 @@ class SynthDriver(BaseSynthDriver):
 		self._fall_back_from(key)
 		if key not in self._announced:
 			self._announced.add(key)
-			self._pending_notice = "Lingua: %s could not start. %s is read with %s." % (
+			self._pending_notice = "LinguaSwitch: %s could not start. %s is read with %s." % (
 				label,
 				langs.english_name(lang),
 				engines.ESPEAK_LABEL,
@@ -298,7 +298,7 @@ class SynthDriver(BaseSynthDriver):
 		try:
 			wx.CallAfter(self._speak_run)
 		except Exception:
-			log.error("Lingua: could not continue after a run", exc_info=True)
+			log.error("LinguaSwitch: could not continue after a run", exc_info=True)
 
 	def _is_child(self, synth):
 		for engine in self._host.engines.values():
@@ -330,13 +330,13 @@ class SynthDriver(BaseSynthDriver):
 		with self._lock:
 			if index != self._run_index or not self._runs:
 				return
-			log.warning("Lingua: no end-of-speech report, moving on")
+			log.warning("LinguaSwitch: no end-of-speech report, moving on")
 			self._awaiting = False
 			self._run_index += 1
 		try:
 			wx.CallAfter(self._speak_run)
 		except Exception:
-			log.error("Lingua: could not move on after a timeout", exc_info=True)
+			log.error("LinguaSwitch: could not move on after a timeout", exc_info=True)
 
 	# Stopping
 
@@ -477,7 +477,7 @@ class SynthDriver(BaseSynthDriver):
 		return "%s, %s. %s" % (langs.english_name(lang), self._label_for(lang), langs.sample(lang))
 
 	def test_text(self):
-		"""One sentence per language Lingua is set to read, each named in English first.
+		"""One sentence per language LinguaSwitch is set to read, each named in English first.
 
 		Spoken as a single utterance, so the name of a voice is heard before its
 		sentence: a language that stays silent is named out loud before it goes quiet.
@@ -495,7 +495,7 @@ class SynthDriver(BaseSynthDriver):
 			route = self._scripts.get(script) or {}
 			driver = route.get("driver") or engines.ESPEAK
 			by_driver.setdefault(driver, []).append(script)
-		parts = ["Lingua."]
+		parts = ["LinguaSwitch."]
 		for driver, scripts in by_driver.items():
 			label = engines.driver_label(driver)
 			engine = self._host.get(driver)
