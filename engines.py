@@ -1,12 +1,12 @@
-"""Starting and stopping other NVDA synthesizers from inside LinguaSwitch.
+"""Starting and stopping other NVDA synthesizers from inside Lingua.
 
 Each engine is an ordinary NVDA synthesizer driver, imported the same way NVDA
-imports one for itself, and kept alive while LinguaSwitch is the active synthesizer.
-LinguaSwitch writes its own driver; it borrows no code from other add-ons.
+imports one for itself, and kept alive while Lingua is the active synthesizer.
+Lingua writes its own driver; it borrows no code from other add-ons.
 
-LinguaSwitch keeps no list of which synthesizers are suitable and never looks for a
+Lingua keeps no list of which synthesizers are suitable and never looks for a
 particular one. Whatever NVDA has installed can be chosen, by the person using
-it, in LinguaSwitch's settings.
+it, in Lingua's settings.
 """
 
 import importlib
@@ -43,13 +43,13 @@ def is_installed(name):
 
 
 def installed_drivers():
-	"""Every synthesizer LinguaSwitch can use, as (name, label), in NVDA's own order."""
+	"""Every synthesizer Lingua can use, as (name, label), in NVDA's own order."""
 	found = []
 	seen = set()
 	try:
 		catalogue = synthDriverHandler.getSynthList()
 	except Exception:
-		log.warning("LinguaSwitch: could not list the installed synthesizers", exc_info=True)
+		log.warning("Lingua: could not list the installed synthesizers", exc_info=True)
 		catalogue = []
 	for entry in catalogue:
 		try:
@@ -75,9 +75,9 @@ def driver_label(name):
 
 
 def previous_synth():
-	"""The synthesizer the person was using before LinguaSwitch, when LinguaSwitch can use it.
+	"""The synthesizer the person was using before Lingua, when Lingua can use it.
 
-	This is the only synthesizer LinguaSwitch knows anything about, and it is known
+	This is the only synthesizer Lingua knows anything about, and it is known
 	from NVDA's own setting, not by looking for a particular driver. When there
 	is none, or it is a router that cannot be nested, eSpeak NG is used.
 	"""
@@ -109,7 +109,7 @@ def driver_voices(name):
 				label = "%s (%s)" % (label, language)
 			voices[str(key)] = label or str(key)
 	except Exception:
-		log.warning("LinguaSwitch: could not ask %s for its voices" % name, exc_info=True)
+		log.warning("Lingua: could not ask %s for its voices" % name, exc_info=True)
 	finally:
 		if driver is not None:
 			try:
@@ -147,15 +147,15 @@ class Engine:
 				# The voice and the speed this synthesizer was last given.
 				driver.loadSettings()
 			except Exception:
-				log.warning("LinguaSwitch: %s has no settings to load" % self.label, exc_info=True)
-		except Exception as error:  # a broken engine must never take LinguaSwitch down
-			log.error("LinguaSwitch: %s (%s) could not start" % (self.label, self.key), exc_info=True)
+				log.warning("Lingua: %s has no settings to load" % self.label, exc_info=True)
+		except Exception as error:  # a broken engine must never take Lingua down
+			log.error("Lingua: %s (%s) could not start" % (self.label, self.key), exc_info=True)
 			self.error = str(error) or error.__class__.__name__
 			self.driver = None
 			return None
 		self.driver = driver
 		self.error = None
-		log.info("LinguaSwitch: started %s (%s)" % (self.label, self.key))
+		log.info("Lingua: started %s (%s)" % (self.label, self.key))
 		return driver
 
 	def stop(self):
@@ -165,11 +165,11 @@ class Engine:
 		try:
 			driver.cancel()
 		except Exception:
-			log.error("LinguaSwitch: %s did not cancel cleanly" % self.label, exc_info=True)
+			log.error("Lingua: %s did not cancel cleanly" % self.label, exc_info=True)
 		try:
 			driver.terminate()
 		except Exception:
-			log.error("LinguaSwitch: %s did not stop cleanly" % self.label, exc_info=True)
+			log.error("Lingua: %s did not stop cleanly" % self.label, exc_info=True)
 
 	def speak(self, speechSequence):
 		self.driver.speak(speechSequence)
@@ -179,7 +179,7 @@ class Engine:
 			try:
 				self.driver.cancel()
 			except Exception:
-				log.error("LinguaSwitch: %s did not cancel cleanly" % self.label, exc_info=True)
+				log.error("Lingua: %s did not cancel cleanly" % self.label, exc_info=True)
 
 	def set_voice(self, voiceId):
 		"""Pick a voice by id, using a nearby voice of the same language if need be.
@@ -200,7 +200,7 @@ class Engine:
 				return True
 			except Exception:
 				continue
-		log.warning("LinguaSwitch: %s has no voice %r" % (self.label, voiceId))
+		log.warning("Lingua: %s has no voice %r" % (self.label, voiceId))
 		return False
 
 	def has_voice(self, voiceId):
